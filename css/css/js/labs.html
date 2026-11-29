@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECE-HUB | Virtual Electronics &amp; Communication Labs</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Theme & Labs Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/labs.css" />
+
+  <!-- GSAP & Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/labs.js" defer></script>
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-blue"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">ECE</span>
+        <span class="brand-name">ECE-HUB</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="definitions.html" class="nav-link">Definitions</a>
+        <a href="formulas.html" class="nav-link">Formulas</a>
+        <a href="labs.html" class="nav-link active">Labs</a>
+        <a href="simulations.html" class="nav-link">Simulations</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="simulations.html" class="btn btn-primary btn-sm">Launch Sim</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main labs-main">
+    <!-- Page Header -->
+    <section class="labs-header gsap-hero">
+      <span class="mono section-tag">LABORATORY WORKBENCH</span>
+      <h1>Virtual <span class="gradient-text">ECE Lab Manuals</span></h1>
+      <p>
+        Review IC pin configurations, required apparatus, step-by-step experimental procedures, and
+        structured observation tables before or during lab sessions.
+      </p>
+    </section>
+
+    <!-- Experiment Selector Tabs -->
+    <section class="exp-bar gsap-reveal" aria-label="Select Lab Experiment">
+      <button type="button" class="exp-tab active" data-exp="ic7400">
+        Exp 1: IC 7400 NAND Gate
+      </button>
+      <button type="button" class="exp-tab" data-exp="ic741">
+        Exp 2: IC 741 Inverting Op-Amp
+      </button>
+      <button type="button" class="exp-tab" data-exp="ic555">
+        Exp 3: IC 555 Astable Timer
+      </button>
+    </section>
+
+    <!-- Active Experiment Banner -->
+    <section class="lab-banner gsap-reveal">
+      <div>
+        <span class="mono tag" id="expCodeBadge">IC 7400 &bull; DIGITAL ELECTRONICS LAB</span>
+        <h2 id="expTitle">Verification of Quad 2-Input NAND Gate (IC 7400)</h2>
+        <p id="expAim">
+          Aim: To verify the truth table and logic operation of a 2-input NAND gate using IC 7400 on a
+          breadboard.
+        </p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-meta mono">
+          <span>PROCEDURE PROGRESS</span>
+          <strong id="progressText">0 / 0 Steps</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Grid: Apparatus + IC Pinout Diagram -->
+    <section class="labs-top-grid gsap-reveal">
+      <!-- Apparatus Card -->
+      <div class="lab-card">
+        <span class="mono tag">APPARATUS &amp; COMPONENTS</span>
+        <h3>Required Equipment</h3>
+        <ul class="apparatus-list" id="apparatusList"></ul>
+
+        <div class="formula-callout" id="expFormulaBox"></div>
+      </div>
+
+      <!-- IC Pinout Card -->
+      <div class="lab-card">
+        <div class="card-top">
+          <span class="mono tag">PIN CONFIGURATION</span>
+          <span class="mono freq-badge" id="icPackageLabel">14-PIN DIP</span>
+        </div>
+        <h3>IC Pinout Diagram</h3>
+        <p class="pin-subnote" id="pinoutSubnote">
+          Notch on top indicates Pin 1. Pins number counter-clockwise from top-left to bottom-left.
+        </p>
+        <div class="ic-chip-diagram" id="icPinoutDiagram" aria-label="IC Pinout Diagram"></div>
+      </div>
+    </section>
+
+    <!-- Step-by-Step Procedure -->
+    <section class="lab-card section-spacer gsap-reveal">
+      <div class="card-top">
+        <span class="mono tag">EXPERIMENTAL PROCEDURE</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetStepsBtn">Reset Steps</button>
+      </div>
+      <h3>Step-by-Step Execution</h3>
+      <ol class="procedure-list" id="procedureList"></ol>
+    </section>
+
+    <!-- Observation Table -->
+    <section class="lab-card section-spacer gsap-reveal">
+      <div class="card-top">
+        <span class="mono tag">RECORDINGS &amp; VERIFICATION</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="clearObsBtn">Clear Inputs</button>
+      </div>
+      <h3>Observation Table</h3>
+      <p class="pin-subnote">
+        Enter your measured or simulated values in the <strong>Observed Output</strong> column to
+        verify against expected results.
+      </p>
+
+      <div class="table-responsive">
+        <table class="obs-table">
+          <thead id="obsTableHead"></thead>
+          <tbody id="obsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>ECE-HUB &bull; Virtual Electronics &amp; Communication Laboratory</p>
+  </footer>
+</body>
+</html>
