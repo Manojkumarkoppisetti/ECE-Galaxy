@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECE-HUB | Interactive Logic &amp; Circuit Simulations</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Theme & Simulator Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/simulations.css" />
+
+  <!-- GSAP & Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/simulations.js" defer></script>
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-blue"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">ECE</span>
+        <span class="brand-name">ECE-HUB</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="definitions.html" class="nav-link">Definitions</a>
+        <a href="formulas.html" class="nav-link">Formulas</a>
+        <a href="labs.html" class="nav-link">Labs</a>
+        <a href="simulations.html" class="nav-link active">Simulations</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="labs.html" class="btn btn-primary btn-sm">Lab Guides</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main sim-main">
+    <!-- Page Header -->
+    <section class="sim-header gsap-hero">
+      <span class="mono section-tag">VIRTUAL CIRCUIT WORKBENCH</span>
+      <h1>Interactive <span class="gradient-text">ECE Simulations</span></h1>
+      <p>
+        Test digital logic gate truth tables and adjust analog circuit parameters with real-time
+        formulas and live waveform visualization.
+      </p>
+    </section>
+
+    <!-- SIMULATOR 1: DIGITAL LOGIC GATES -->
+    <section class="sim-block gsap-reveal" aria-labelledby="logicSimTitle">
+      <div class="sim-block-top">
+        <div>
+          <span class="mono tag">DIGITAL ELECTRONICS</span>
+          <h2 id="logicSimTitle">Logic Gate &amp; Truth Table Simulator</h2>
+        </div>
+
+        <div class="gate-selector" id="gateSelector" role="tablist" aria-label="Select Logic Gate">
+          <button type="button" class="gate-tab active" data-gate="AND">AND</button>
+          <button type="button" class="gate-tab" data-gate="OR">OR</button>
+          <button type="button" class="gate-tab" data-gate="NAND">NAND</button>
+          <button type="button" class="gate-tab" data-gate="NOR">NOR</button>
+          <button type="button" class="gate-tab" data-gate="XOR">XOR</button>
+          <button type="button" class="gate-tab" data-gate="XNOR">XNOR</button>
+        </div>
+      </div>
+
+      <div class="logic-grid">
+        <!-- Left: Input Switches & Output LED -->
+        <div class="sim-card">
+          <div class="logic-io-row">
+            <div class="switch-group">
+              <span class="mono io-label">INPUT A</span>
+              <button type="button" class="logic-toggle" id="inputAToggle" data-val="0">0</button>
+              <span class="mono voltage-readout" id="voltA">0.0 V (LOW)</span>
+            </div>
+
+            <div class="switch-group">
+              <span class="mono io-label">INPUT B</span>
+              <button type="button" class="logic-toggle" id="inputBToggle" data-val="0">0</button>
+              <span class="mono voltage-readout" id="voltB">0.0 V (LOW)</span>
+            </div>
+
+            <div class="switch-group">
+              <span class="mono io-label">OUTPUT Y</span>
+              <div class="led-indicator" id="outputLed" aria-live="polite">0</div>
+              <span class="mono voltage-readout" id="voltY">0.0 V (LOW)</span>
+            </div>
+          </div>
+
+          <div class="expr-banner">
+            <span class="mono expr-tag">BOOLEAN EXPRESSION</span>
+            <strong class="mono" id="booleanExpr">Y = A &middot; B</strong>
+          </div>
+
+          <p class="gate-note" id="gateDescription">
+            A 2-input AND gate outputs logic HIGH (1) only when both Input A and Input B are HIGH (1).
+          </p>
+        </div>
+
+        <!-- Right: Live Truth Table -->
+        <div class="sim-card">
+          <div class="card-top">
+            <span class="mono tag">LIVE TRUTH TABLE</span>
+            <span class="mono freq-badge" id="activeGateBadge">GATE: AND</span>
+          </div>
+
+          <table class="truth-table">
+            <thead>
+              <tr>
+                <th class="mono">A</th>
+                <th class="mono">B</th>
+                <th class="mono" id="tableOutHeader">Y (AND)</th>
+              </tr>
+            </thead>
+            <tbody id="truthTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULATOR 2: ANALOG CIRCUIT PARAMETER SLIDERS -->
+    <section class="sim-block gsap-reveal" aria-labelledby="analogSimTitle">
+      <div class="sim-block-top">
+        <div>
+          <span class="mono tag">ANALOG &amp; NETWORK THEORY</span>
+          <h2 id="analogSimTitle">RC Low-Pass Filter &amp; Voltage Divider Simulator</h2>
+        </div>
+
+        <div class="mode-switch" id="circuitModeSwitch">
+          <button type="button" class="mode-btn active" data-mode="rc">RC Low-Pass Filter</button>
+          <button type="button" class="mode-btn" data-mode="divider">Resistive Divider</button>
+        </div>
+      </div>
+
+      <div class="analog-grid">
+        <!-- Left: Sliders -->
+        <div class="sim-card sliders-panel">
+          <div class="slider-item">
+            <div class="slider-meta">
+              <label for="sliderR" class="mono">Resistance (R<sub>1</sub>)</label>
+              <span class="mono slider-val" id="valR">1.0 k&Omega;</span>
+            </div>
+            <input type="range" id="sliderR" min="100" max="10000" step="100" value="1000" />
+          </div>
+
+          <div class="slider-item" id="capControlRow">
+            <div class="slider-meta">
+              <label for="sliderC" class="mono">Capacitance (C)</label>
+              <span class="mono slider-val" id="valC">1.00 &mu;F</span>
+            </div>
+            <input type="range" id="sliderC" min="0.01" max="10" step="0.01" value="1" />
+          </div>
+
+          <div class="slider-item" id="res2ControlRow" hidden>
+            <div class="slider-meta">
+              <label for="sliderR2" class="mono">Load / Lower Resistor (R<sub>2</sub>)</label>
+              <span class="mono slider-val" id="valR2">2.0 k&Omega;</span>
+            </div>
+            <input type="range" id="sliderR2" min="100" max="10000" step="100" value="2000" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-meta">
+              <label for="sliderVin" class="mono">Input Peak Voltage (V<sub>in</sub>)</label>
+              <span class="mono slider-val" id="valVin">5.0 V</span>
+            </div>
+            <input type="range" id="sliderVin" min="1" max="15" step="0.5" value="5" />
+          </div>
+
+          <div class="slider-item" id="freqControlRow">
+            <div class="slider-meta">
+              <label for="sliderFreq" class="mono">Signal Frequency (f)</label>
+              <span class="mono slider-val" id="valFreq">159 Hz</span>
+            </div>
+            <input type="range" id="sliderFreq" min="10" max="2000" step="10" value="160" />
+          </div>
+
+          <button type="button" class="btn btn-ghost btn-sm" id="resetAnalogBtn">
+            Reset Parameters
+          </button>
+        </div>
+
+        <!-- Right: Computed Metrics + Live Oscilloscope Canvas -->
+        <div class="sim-card">
+          <div class="metrics-strip" id="analogMetricsStrip"></div>
+
+          <div class="canvas-wrapper">
+            <div class="canvas-header">
+              <span class="mono tag">OSCILLOSCOPE VIEW</span>
+              <span class="mono canvas-legend">
+                <span class="dot-in"></span> Input V<sub>in</sub> &nbsp;&nbsp;
+                <span class="dot-out"></span> Output V<sub>out</sub>
+              </span>
+            </div>
+            <canvas id="scopeCanvas" width="600" height="230"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>ECE-HUB &bull; Interactive Digital &amp; Analog Circuit Workbench</p>
+  </footer>
+</body>
+</html>
