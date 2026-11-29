@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECE-HUB | Core ECE Definitions</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/catalog.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/ece-data.js" defer></script>
+  <script src="js/definitions.js" defer></script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-blue"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">ECE</span>
+        <span class="brand-name">ECE-HUB</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Dashboard</a>
+        <a href="definitions.html" class="nav-link active">Definitions</a>
+        <a href="formulas.html" class="nav-link">Formulas</a>
+        <a href="labs.html" class="nav-link">Labs</a>
+        <a href="simulations.html" class="nav-link">Simulations</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="formulas.html" class="btn btn-primary btn-sm">Formulas</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main catalog-main">
+    <section class="catalog-header gsap-hero">
+      <span class="mono section-tag">CONCEPTUAL REFERENCE</span>
+      <h1>Core <span class="gradient-text">ECE Definitions</span></h1>
+      <p>
+        Crisp, exam-ready definitions, operating principles, and real-world applications across
+        core Electronics and Communication Engineering subjects.
+      </p>
+    </section>
+
+    <section class="filter-toolbar gsap-reveal" aria-label="Filter Definitions">
+      <div class="toolbar-top">
+        <div class="search-box">
+          <input
+            type="search"
+            id="defSearchInput"
+            class="search-input"
+            placeholder="Search terms, principles, or applications (e.g., Nyquist, CMOS, Op-Amp)..."
+            aria-label="Search definitions"
+          />
+        </div>
+        <span class="mono result-count" id="defCountBadge">0 Definitions</span>
+      </div>
+
+      <div class="subject-pills" id="defSubjectPills" role="tablist" aria-label="Filter by Subject">
+        <button type="button" class="subject-pill active" data-subject="All">All Subjects</button>
+        <button type="button" class="subject-pill" data-subject="Analog Circuits">Analog Circuits</button>
+        <button type="button" class="subject-pill" data-subject="Digital Electronics">Digital Electronics</button>
+        <button type="button" class="subject-pill" data-subject="Signals & Systems">Signals &amp; Systems</button>
+        <button type="button" class="subject-pill" data-subject="VLSI">VLSI</button>
+      </div>
+    </section>
+
+    <section class="catalog-grid" id="definitionsGrid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <p>ECE-HUB &bull; Structured Definitions Library</p>
+  </footer>
+</body>
+</html>
