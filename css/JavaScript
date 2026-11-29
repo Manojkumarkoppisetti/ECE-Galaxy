@@ -1,0 +1,188 @@
+(() => {
+  const STORAGE_KEY = "ece_hub_gemini_api_key";
+  const MODEL_NAME = "gemini-2.5-flash";
+
+  // Optional: If you deploy a backend proxy, set PROXY_URL = "https://your-worker.example.com/api/chat"
+  const PROXY_URL = "";
+
+  const SYSTEM_INSTRUCTION = [
+    "You are ECE AI Tutor on the ECE-HUB learning platform for Electronics and Communication Engineering students.",
+    "STRICT LANGUAGE RULE: Always respond strictly and exclusively in clear, accurate English. Never use any other language.",
+    "When answering student doubts:",
+    "1. Start with a concise, accurate definition.",
+    "2. Provide key formulas clearly with variable definitions and units where relevant.",
+    "3. Explain the working principle or intuition step by step.",
+    "4. Keep formatting clean, structured, and easy to study for exams and labs."
+  ].join(" ");
+
+  const fabBtn = document.getElementById("aiFabBtn");
+  const panel = document.getElementById("aiPanel");
+  const closeBtn = document.getElementById("aiCloseBtn");
+  const settingsBtn = document.getElementById("aiSettingsBtn");
+  const settingsBox = document.getElementById("aiSettingsBox");
+  const apiKeyInput = document.getElementById("aiApiKeyInput");
+  const saveKeyBtn = document.getElementById("aiSaveKeyBtn");
+  const messagesEl = document.getElementById("aiMessages");
+  const form = document.getElementById("aiForm");
+  const promptInput = document.getElementById("aiPromptInput");
+  const sendBtn = document.getElementById("aiSendBtn");
+  const chipsContainer = document.getElementById("aiChips");
+
+  if (!fabBtn || !panel || !form) return;
+
+  // Conversation history for multi-turn context
+  const conversationHistory = [];
+
+  // Load saved API key if present
+  const savedKey = localStorage.getItem(STORAGE_KEY) || "";
+  if (savedKey && apiKeyInput) {
+    apiKeyInput.value = savedKey;
+  }
+
+  function setPanelOpen(isOpen) {
+    panel.classList.toggle("open", isOpen);
+    fabBtn.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      setTimeout(() => promptInput?.focus(), 60);
+    }
+  }
+
+  fabBtn.addEventListener("click", () => {
+    const currentlyOpen = panel.classList.contains("open");
+    setPanelOpen(!currentlyOpen);
+  });
+
+  closeBtn?.addEventListener("click", () => setPanelOpen(false));
+
+  settingsBtn?.addEventListener("click", () => {
+    if (!settingsBox) return;
+    settingsBox.hidden = !settingsBox.hidden;
+  });
+
+  saveKeyBtn?.addEventListener("click", () => {
+    const key = (apiKeyInput?.value || "").trim();
+    if (key) {
+      localStorage.setItem(STORAGE_KEY, key);
+      appendMessage("API key saved in your browser for this device.", "bot");
+      if (settingsBox) settingsBox.hidden = true;
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+      appendMessage("API key cleared from local storage.", "bot");
+    }
+  });
+
+  function appendMessage(text, role = "bot") {
+    const bubble = document.createElement("div");
+    bubble.className = `ai-msg ai-msg-${role}`;
+    bubble.textContent = text;
+    messagesEl.appendChild(bubble);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return bubble;
+  }
+
+  async function askGemini(userText) {
+    const apiKey = (localStorage.getItem(STORAGE_KEY) || apiKeyInput?.value || "").trim();
+
+    if (!PROXY_URL && !apiKey) {
+      throw new Error(
+        "Please click the KEY button at the top of the chat panel and enter your Gemini API key first."
+      );
+    }
+
+    conversationHistory.push({
+      role: "user",
+      parts: [{ text: userText }]
+    });
+
+    const payload = {
+      systemInstruction: {
+        parts: [{ text: SYSTEM_INSTRUCTION }]
+      },
+      contents: conversationHistory,
+      generationConfig: {
+        temperature: 0.4,
+        maxOutputTokens: 1024
+      }
+    };
+
+    const endpoint = PROXY_URL
+      ? PROXY_URL
+      : `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      // Roll back failed user message so history stays clean
+      conversationHistory.pop();
+      const errMsg = data?.error?.message || `Request failed with status ${response.status}`;
+      throw new Error(errMsg);
+    }
+
+    const replyText =
+      data?.candidates?.[0]?.content?.parts
+        ?.map((part) => part.text || "")
+        .join("")
+        .trim() || "No response text was returned.";
+
+    conversationHistory.push({
+      role: "model",
+      parts: [{ text: replyText }]
+    });
+
+    return replyText;
+  }
+
+  async function handlePromptSubmit(text) {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+
+    appendMessage(trimmed, "user");
+    promptInput.value = "";
+    sendBtn.disabled = true;
+
+    const thinkingBubble = appendMessage("Thinking through your ECE doubt...", "bot");
+
+    try {
+      const answer = await askGemini(trimmed);
+      thinkingBubble.textContent = answer;
+    } catch (err) {
+      thinkingBubble.className = "ai-msg ai-msg-error";
+      thinkingBubble.textContent = `Error: ${err.message}`;
+    } finally {
+      sendBtn.disabled = false;
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    handlePromptSubmit(promptInput.value);
+  });
+
+  // Allow Enter to send and Shift+Enter for new line
+  promptInput?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handlePromptSubmit(promptInput.value);
+    }
+  });
+
+  // Quick prompt chips
+  chipsContainer?.addEventListener("click", (e) => {
+    const chip = e.target.closest(".ai-chip");
+    if (!chip) return;
+    const prompt = chip.getAttribute("data-prompt");
+    if (prompt) {
+      setPanelOpen(true);
+      handlePromptSubmit(prompt);
+    }
+  });
+})();
