@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECE-HUB | Electronics & Communication Engineering Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Animated Signal / Grid Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-blue"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">ECE</span>
+        <span class="brand-name">ECE-HUB</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Dashboard</a>
+        <a href="definitions.html" class="nav-link">Definitions</a>
+        <a href="formulas.html" class="nav-link">Formulas</a>
+        <a href="labs.html" class="nav-link">Labs</a>
+        <a href="simulations.html" class="nav-link">Simulations</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="simulations.html" class="btn btn-primary btn-sm">Launch Lab</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="dashboard-main">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="status-pill gsap-hero">
+          <span class="pulse-dot"></span>
+          <span>Interactive ECE Learning Environment</span>
+        </div>
+
+        <h1 class="hero-title gsap-hero">
+          Master <span class="gradient-text">Electronics &amp; Communication</span> from Core Concepts to Silicon
+        </h1>
+
+        <p class="hero-subtitle gsap-hero">
+          Explore structured definitions, core mathematical formulas, virtual laboratory guides,
+          and interactive circuit simulations designed for B.Tech ECE students.
+        </p>
+
+        <div class="hero-cta gsap-hero">
+          <a href="definitions.html" class="btn btn-primary">Explore Definitions</a>
+          <a href="formulas.html" class="btn btn-ghost">Browse Formulas</a>
+        </div>
+      </div>
+
+      <!-- Animated Waveform Card -->
+      <div class="hero-visual gsap-hero">
+        <div class="glass-card signal-card">
+          <div class="card-top">
+            <span class="mono tag">LIVE SIGNAL MONITOR</span>
+            <span class="mono freq-badge">2.4 GHz / CLOCK</span>
+          </div>
+
+          <svg class="waveform-svg" viewBox="0 0 420 150" role="img" aria-label="Animated analog and digital signal waveform">
+            <line x1="0" y1="75" x2="420" y2="75" class="axis-line" />
+            <path
+              id="sineWave"
+              class="wave-sine"
+              d="M 0 75 Q 35 15, 70 75 T 140 75 T 210 75 T 280 75 T 350 75 T 420 75"
+            />
+            <path
+              id="digitalWave"
+              class="wave-digital"
+              d="M 0 115 L 35 115 L 35 45 L 70 45 L 70 115 L 105 115 L 105 45 L 140 45 L 140 115 L 175 115 L 175 45 L 210 45 L 210 115 L 245 115 L 245 45 L 280 45 L 280 115 L 315 115 L 315 45 L 350 45 L 350 115 L 385 115 L 385 45 L 420 45"
+            />
+          </svg>
+
+          <div class="signal-metrics">
+            <div class="metric">
+              <span class="metric-label">Logic Level</span>
+              <span class="metric-val mono">TTL / CMOS</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Mode</span>
+              <span class="metric-val mono">Real-Time</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Language</span>
+              <span class="metric-val mono">English</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Stats Row -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card gsap-stat">
+          <div class="stat-number mono" data-target="120" data-suffix="+">0</div>
+          <div class="stat-label">Core ECE Definitions</div>
+        </div>
+        <div class="stat-card gsap-stat">
+          <div class="stat-number mono" data-target="85" data-suffix="+">0</div>
+          <div class="stat-label">Essential Formulas</div>
+        </div>
+        <div class="stat-card gsap-stat">
+          <div class="stat-number mono" data-target="18" data-suffix="">0</div>
+          <div class="stat-label">Virtual Lab Procedures</div>
+        </div>
+        <div class="stat-card gsap-stat">
+          <div class="stat-number mono" data-target="10" data-suffix="+">0</div>
+          <div class="stat-label">Interactive Simulations</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Modules Grid -->
+    <section class="modules-section">
+      <div class="section-header gsap-reveal">
+        <span class="mono section-tag">WORKSPACE MODULES</span>
+        <h2>Everything You Need in Dedicated Sections</h2>
+        <p>Jump straight into focused study modules without clutter.</p>
+      </div>
+
+      <div class="modules-grid">
+        <a href="definitions.html" class="module-card gsap-card">
+          <div class="module-icon mono">DEF</div>
+          <h3>Definitions</h3>
+          <p>
+            Clear, exam-ready definitions, operating principles, and practical applications across
+            Analog Circuits, Digital Logic, Signals, and VLSI.
+          </p>
+          <span class="module-link">Open Definitions -&gt;</span>
+        </a>
+
+        <a href="formulas.html" class="module-card gsap-card">
+          <div class="module-icon mono">f(x)</div>
+          <h3>Formulas</h3>
+          <p>
+            Quick-reference equations with variable breakdowns, units, and instant search for fast
+            problem solving and revision.
+          </p>
+          <span class="module-link">Open Formulas -&gt;</span>
+        </a>
+
+        <a href="labs.html" class="module-card gsap-card">
+          <div class="module-icon mono">LAB</div>
+          <h3>Labs</h3>
+          <p>
+            Structured laboratory guides featuring IC pinouts, apparatus lists, experimental steps,
+            and expected observation tables.
+          </p>
+          <span class="module-link">Open Labs -&gt;</span>
+        </a>
+
+        <a href="simulations.html" class="module-card gsap-card">
+          <div class="module-icon mono">SIM</div>
+          <h3>Simulations</h3>
+          <p>
+            Hands-on interactive simulators to test logic gates, waveforms, circuit responses, and
+            parameter changes visually.
+          </p>
+          <span class="module-link">Open Simulations -&gt;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Formula of the Day & Quick Study Strip -->
+    <section class="spotlight-section gsap-reveal">
+      <div class="spotlight-card">
+        <div>
+          <span class="mono tag">FORMULA SPOTLIGHT</span>
+          <h3>CMOS Dynamic Power Dissipation</h3>
+          <p class="spotlight-desc">
+            Governs switching power consumption in digital integrated circuits as frequency,
+            capacitance, or supply voltage scales.
+          </p>
+        </div>
+        <div class="equation-box mono">
+          P<sub>dyn</sub> = &alpha; &middot; C<sub>L</sub> &middot; V<sub>DD</sub><sup>2</sup> &middot; f
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>ECE-HUB &bull; Built for Electronics &amp; Communication Engineering Learners</p>
+  </footer>
+</body>
+</html>
