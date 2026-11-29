@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECE Galaxy - Interactive Simulations</title>
+  <link rel="stylesheet" href="css/simulations.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">ECE Galaxy / ECE HUB</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="simulations.html" class="active">Simulations</a>
+      <a href="labs.html">Virtual Labs</a>
+      <a href="definitions.html">Definitions</a>
+      <a href="formulas.html">Formulas</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>ECE Interactive Circuit & Logic Simulations</h1>
+
+    <!-- Section 1: Logic Gate & Truth Table Simulator -->
+    <section class="card" id="logic-gate-sim">
+      <h2>Logic Gate & Truth Table Simulator</h2>
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="gate-select">Select Logic Gate:</label>
+          <select id="gate-select">
+            <option value="AND">AND Gate</option>
+            <option value="OR">OR Gate</option>
+            <option value="NOT">NOT Gate</option>
+            <option value="NAND">NAND Gate</option>
+            <option value="NOR">NOR Gate</option>
+            <option value="XOR">XOR Gate</option>
+            <option value="XNOR">XNOR Gate</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Input A:</label>
+          <button id="input-a-btn" class="toggle-btn state-off">0</button>
+        </div>
+        <div class="control-group" id="input-b-wrapper">
+          <label>Input B:</label>
+          <button id="input-b-btn" class="toggle-btn state-off">0</button>
+        </div>
+        <div class="control-group">
+          <label>Output Y:</label>
+          <div id="output-display" class="output-box state-off">0</div>
+        </div>
+      </div>
+
+      <h3>Truth Table</h3>
+      <div id="truth-table-container"></div>
+    </section>
+
+    <!-- Section 2: RC Low-Pass Filter & Resistive Divider Sliders with Oscilloscope Canvas -->
+    <section class="card" id="analog-sim">
+      <h2>RC Low-Pass Filter & Resistive Divider Simulator</h2>
+      <div class="simulation-layout">
+        <div class="sliders-panel">
+          <h3>Circuit Parameters</h3>
+          <div class="slider-group">
+            <label for="res-slider">Resistance R (Ω): <span id="res-val">1000</span> Ω</label>
+            <input type="range" id="res-slider" min="100" max="10000" step="100" value="1000">
+          </div>
+          <div class="slider-group">
+            <label for="cap-slider">Capacitance C (µF): <span id="cap-val">1.0</span> µF</label>
+            <input type="range" id="cap-slider" min="0.1" max="10.0" step="0.1" value="1.0">
+          </div>
+          <div class="slider-group">
+            <label for="freq-slider">Signal Frequency f (Hz): <span id="freq-val">100</span> Hz</label>
+            <input type="range" id="freq-slider" min="10" max="2000" step="10" value="100">
+          </div>
+          <div class="slider-group">
+            <label for="vin-slider">Input Amplitude Vin (V): <span id="vin-val">5.0</span> V</label>
+            <input type="range" id="vin-slider" min="1" max="12" step="0.5" value="5.0">
+          </div>
+          <hr>
+          <h3>Resistive Divider Option</h3>
+          <div class="slider-group">
+            <label for="r1-slider">Resistor R1 (kΩ): <span id="r1-val">10</span> kΩ</label>
+            <input type="range" id="r1-slider" min="1" max="100" step="1" value="10">
+          </div>
+          <div class="slider-group">
+            <label for="r2-slider">Resistor R2 (kΩ): <span id="r2-val">10</span> kΩ</label>
+            <input type="range" id="r2-slider" min="1" max="100" step="1" value="10">
+          </div>
+          <div class="calc-output">
+            <p><strong>Cutoff Frequency fc:</strong> <span id="fc-val">159.15</span> Hz</p>
+            <p><strong>Divider Output Vout (DC):</strong> <span id="vdiv-val">2.50</span> V</p>
+          </div>
+        </div>
+
+        <div class="oscilloscope-panel">
+          <h3>Oscilloscope Display</h3>
+          <canvas id="oscilloscope" width="600" height="300"></canvas>
+          <div class="legend">
+            <span class="legend-item"><span class="color-box vin-color"></span> Input Vin</span>
+            <span class="legend-item"><span class="color-box vout-color"></span> Output Vout</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/simulations.js"></script>
+</body>
+</html>
