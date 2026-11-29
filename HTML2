@@ -1,0 +1,116 @@
+<!-- Floating AI ECE Tutor Widget -->
+<div class="ai-widget-root" id="aiWidgetRoot">
+  <!-- Floating Launch Button -->
+  <button
+    class="ai-fab"
+    id="aiFabBtn"
+    type="button"
+    aria-label="Open AI ECE Tutor"
+    aria-expanded="false"
+  >
+    <span class="ai-fab-badge mono">AI</span>
+    <span class="ai-fab-text">ECE Tutor</span>
+  </button>
+
+  <!-- Chat Drawer / Panel -->
+  <aside class="ai-panel" id="aiPanel" aria-label="AI ECE Tutor Chat">
+    <div class="ai-header">
+      <div>
+        <div class="ai-title-row">
+          <span class="ai-status-dot"></span>
+          <h3>ECE AI Doubt Solver</h3>
+        </div>
+        <p class="ai-subtitle mono">Strict English &bull; Formulas &amp; Concepts</p>
+      </div>
+
+      <div class="ai-header-actions">
+        <button
+          class="ai-icon-btn"
+          id="aiSettingsBtn"
+          type="button"
+          title="API Key Settings"
+          aria-label="Toggle API Key Settings"
+        >
+          KEY
+        </button>
+        <button
+          class="ai-icon-btn"
+          id="aiCloseBtn"
+          type="button"
+          title="Close Chat"
+          aria-label="Close AI Tutor"
+        >
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible API Key Settings -->
+    <div class="ai-settings" id="aiSettingsBox" hidden>
+      <label for="aiApiKeyInput" class="ai-label mono">Gemini API Key (Stored Locally)</label>
+      <div class="ai-key-row">
+        <input
+          type="password"
+          id="aiApiKeyInput"
+          class="ai-input"
+          placeholder="AIzaSy..."
+          autocomplete="off"
+        />
+        <button type="button" class="ai-save-btn" id="aiSaveKeyBtn">Save</button>
+      </div>
+      <p class="ai-hint">
+        Saved in your browser localStorage. Leave empty only if you use a backend proxy URL.
+      </p>
+    </div>
+
+    <!-- Quick Doubt Chips -->
+    <div class="ai-chips" id="aiChips">
+      <button
+        type="button"
+        class="ai-chip"
+        data-prompt="Explain CMOS inverter operation, noise margin, and dynamic power formula clearly."
+      >
+        CMOS Inverter &amp; Power
+      </button>
+      <button
+        type="button"
+        class="ai-chip"
+        data-prompt="Define Nyquist sampling theorem with its formula and explain aliasing."
+      >
+        Nyquist &amp; Aliasing
+      </button>
+      <button
+        type="button"
+        class="ai-chip"
+        data-prompt="Explain an inverting op-amp configuration with gain formula and virtual ground concept."
+      >
+        Inverting Op-Amp
+      </button>
+    </div>
+
+    <!-- Messages Container -->
+    <div class="ai-messages" id="aiMessages" role="log" aria-live="polite">
+      <div class="ai-msg ai-msg-bot">
+        Hello! I am your <strong>ECE AI Tutor</strong>. Ask any doubt related to Electronics and
+        Communication Engineering—such as circuit analysis, digital logic, signals, communications,
+        or VLSI. I always reply in clear English with definitions and formulas.
+      </div>
+    </div>
+
+    <!-- Input Form -->
+    <form class="ai-form" id="aiForm">
+      <textarea
+        id="aiPromptInput"
+        class="ai-textarea"
+        rows="2"
+        placeholder="Ask your ECE doubt in English..."
+        required
+      ></textarea>
+      <button type="submit" class="ai-send-btn" id="aiSendBtn">Send</button>
+    </form>
+  </aside>
+</div>
+
+<!-- Include Widget Styles & Script -->
+<link rel="stylesheet" href="css/ai-tutor.css" />
+<script src="js/ai-tutor.js" defer></script>
